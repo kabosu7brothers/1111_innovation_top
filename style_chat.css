@@ -36,6 +36,12 @@ body {
   font-size: 0.86rem;
   letter-spacing: 0.16em;
 }
+.tagline_top {
+  margin: 8px 0 0;
+  color: white;
+  font-size: 0.86rem;
+  letter-spacing: 0.16em;
+}
 .chat-container {
   max-width: 800px;
   margin: 0 auto;
