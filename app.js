@@ -61,7 +61,7 @@ async function loadQuestionDetail() {
   const detailDiv = document.getElementById('question-detail');
   detailDiv.classList.add('question-card');
   detailDiv.innerHTML =
-    `<h1>${data.title}</h1><p>${data.body}</p><p>質問者: ${data.asker}</p>`;
+    `<h1>${data.title}</h1><p>${data.body}</p><p>投稿者: ${data.asker}</p>`;
 
   loadAnswers(id);
 }
