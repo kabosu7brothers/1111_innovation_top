@@ -1,7 +1,9 @@
 * {
   box-sizing: border-box;
 }
-
+:root{
+  --sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+}
 /* 全体 */
 body {
   font-family: "Hiragino Sans", "Segoe UI", sans-serif;
@@ -15,6 +17,7 @@ body {
   color: white;
   padding: 24px 6vw 18px;
   text-align: center;
+  font-family: var(--sans);
 }
 .brand {
   display: inline-flex;
