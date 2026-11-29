@@ -24,6 +24,7 @@ body {
   background: var(--paper);
   font-family: var(--sans);
   line-height: 1.75;
+  gap: 12px;
 }
 a {
   color: inherit;
@@ -38,7 +39,7 @@ a {
 .brand {
   display: inline-flex;
   align-items: center;
-
+  line-height: 1.75;
   font-size: clamp(2rem, 5vw, 3.2rem);
   font-weight: 800;
   letter-spacing: -0.045em;
