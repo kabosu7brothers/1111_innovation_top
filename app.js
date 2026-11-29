@@ -23,7 +23,7 @@ async function loadQuestions() {
   div.classList.add('question-card');
   div.innerHTML = `
     <a href="question.html?id=${q.id}" class="question-title">${q.title}</a>
-    <p class="asker">質問者: ${q.asker}</p>
+    <p class="asker">投稿者: ${q.asker}</p>
   `;
   list.appendChild(div);
 });
