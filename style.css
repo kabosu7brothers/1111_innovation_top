@@ -57,7 +57,7 @@ a {
   letter-spacing: 0;
 }
 .tagline {
-  margin: 8px 0 0;
+  margin: 14px 0 0;
   color: var(--muted);
   font-size: 0.86rem;
   letter-spacing: 0.16em;
