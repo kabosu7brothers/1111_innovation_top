@@ -18,6 +18,8 @@ body {
   padding: 24px 6vw 18px;
   text-align: center;
   font-family: var(--sans);
+  margin: 0;
+  line-height: 1.75;
 }
 .brand {
   display: inline-flex;
