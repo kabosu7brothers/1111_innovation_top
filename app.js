@@ -21,13 +21,16 @@ async function loadQuestions() {
     .from('questions')
     .select('*')
     .order('created_at', { ascending: false });
-  
+      
   if (error){
     console.error(error);
+    loadingCard.innerHTML = `
+      <p>質問の読み込み中にエラーが発生しました。<br/>ページを再読み込みしてください。<br/>エラー: ${error.message}</p>
+    `;
     return;
   }
   
-  list.removeChild(loadingCard); // 読み込み中カードを削除
+  loadingCard.remove(); // 読み込み中カードを削除
   
   data.forEach(q => {
     const div = document.createElement('div');
