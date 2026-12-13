@@ -6,20 +6,31 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // 質問一覧表示
 async function loadQuestions() {
+  const list = document.getElementById('question-list');
+  list.innerHTML = '';
+  
+  // 質問を読み込み中...のカード
+  const loadingCard = document.createElement('div');
+  loadingCard.classList.add('question-loading-card');
+  loadingCard.innerHTML = `
+      <p>質問を読み込み中...</p>
+    `;
+  list.appendChild(loadingCard);
+
   const { data, error } = await supabase
     .from('questions')
     .select('*')
     .order('created_at', { ascending: false });
-
+  
   if (error){
     console.error(error);
     return;
   }
-
-  const list = document.getElementById('question-list');
-  list.innerHTML = '';
+  
+  list.removeChild(loadingCard); // 読み込み中カードを削除
+  
   data.forEach(q => {
-      const div = document.createElement('div');
+    const div = document.createElement('div');
     div.classList.add('question-card');
     div.innerHTML = `
       <a href="question.html?id=${q.id}" class="question-title">${q.title}</a>
