@@ -198,10 +198,10 @@ h2 {
   color: var(--muted);
   font-size: 0.9rem;
 }
-.ex{
+.traits-head .ex{
   justify-content: end;
   margin: 0;
-  color: var(--muted);
+  color: #556258;
   font-size: 0.9rem;
 }
 .trait-grid {
