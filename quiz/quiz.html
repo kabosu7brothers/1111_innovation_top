@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIO watchQ - 大分の自然・生物多様性</title>
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  margin: 0;
+  padding: 20px 16px 40px;
+  background-color: #f0f4f1;
+  color: #222;
+  line-height: 1.6;
+}
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+header h1 {
+  font-size: 1.35rem;
+  margin: 0;
+  color: #1b4332;
+}
+.home-btn {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #1b4332;
+  background: #ffffff;
+  border: 2px solid #2d6a4f;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.home-btn:active {
+  transform: scale(0.98);
+}
+.progress-wrap {
+  margin-bottom: 16px;
+}
+.progress-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #2d6a4f;
+  margin-bottom: 6px;
+}
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: #d8e2dc;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 10%;
+  background: #2d6a4f;
+  transition: width 0.3s ease;
+}
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 22px 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+.question-number {
+  display: inline-block;
+  background: #e9f5ee;
+  color: #1b4332;
+  font-weight: bold;
+  font-size: 0.9rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.question-text {
+  font-size: 1.15rem;
+  font-weight: bold;
+  margin: 0 0 18px;
+}
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #222;
+  background: #f8faf9;
+  border: 2px solid #d5e0d9;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.choice-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+.choice-btn.selected {
+  background: #e6f4ea;
+  border-color: #2d6a4f;
+  font-weight: bold;
+}
+.choice-btn.is-correct {
+  background: #d8f3dc;
+  border-color: #1b7a3d;
+  color: #124e27;
+  font-weight: bold;
+}
+.choice-btn.is-wrong {
+  background: #fde8e8;
+  border-color: #c92a2a;
+  color: #8a1c1c;
+}
+.choice-btn:disabled {
+  cursor: default;
+}
+.choice-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid #b7c7be;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #2d6a4f;
+}
+.choice-btn.selected .choice-badge {
+  background: #2d6a4f;
+  border-color: #2d6a4f;
+  color: #fff;
+}
+.explain {
+  margin-top: 18px;
+  background: #f4f7f5;
+  padding: 16px;
+  border-radius: 12px;
+  border-left: 5px solid #2d6a4f;
+  font-size: 0.98rem;
+}
+.explain.warn {
+  border-left-color: #d97706;
+  background: #fffbeb;
+}
+.correct-label {
+  display: inline-block;
+  color: #1b7a3d;
+  font-weight: bold;
+  font-size: 1.08rem;
+  margin-bottom: 6px;
+}
+.wrong-label {
+  display: inline-block;
+  color: #c92a2a;
+  font-weight: bold;
+  font-size: 1.08rem;
+  margin-bottom: 6px;
+}
+.actions {
+  margin-top: 20px;
+}
+.action-btn {
+  width: 100%;
+  min-height: 54px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #ffffff;
+  background: #2d6a4f;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(45, 106, 79, 0.25);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.action-btn:active {
+  transform: scale(0.99);
+}
+.action-btn.next {
+  background: #1d4ed8;
+  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+}
+.action-btn.restart {
+  background: #2d6a4f;
+}
+.result-box {
+  text-align: center;
+  padding: 16px 8px;
+}
+.result-score {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #1b4332;
+  margin: 12px 0;
+}
+.result-comment {
+  font-size: 1.05rem;
+  color: #444;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>おおいた生物多様性クイズ</h1>
+    <button type="button" class="home-btn" onclick="goHome()">HOME</button>
+  </header>
+
+  <div id="progressWrap" class="progress-wrap">
+    <div class="progress-text">
+      <span id="progressLabel">第 1 問 / 全 10 問</span>
+      <span id="scoreLabel">現在の正解数: 0</span>
+    </div>
+    <div class="progress-bar">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+  </div>
+
+  <div id="quiz" class="card"></div>
+
+  <div class="actions">
+    <button id="answerBtn" class="action-btn" onclick="checkCurrentAnswer()">答え合わせをする</button>
+    <button id="nextBtn" class="action-btn next" onclick="nextQuestion()" style="display:none;">次の問題へ</button>
+    <button id="restartBtn" class="action-btn restart" onclick="restartQuiz()" style="display:none;">最初からやり直す</button>
+  </div>
+</div>
+
+<script>
+// 戻りたいHOMEのURLがある場合は書き換えてください（空文字 "" の場合は1問目に戻ります）
+const HOME_URL = "";
+
+// 編集
+const quizData = [
+  {
+    question: "大分県などの里山や水辺にすむ小型の両生類で、県名がついた日本固有種はどれか？",
+    choices: ["オオイタサンショウウオ", "オオイタオオトカゲ", "オオイタウミガメ"],
+    answer: 0,
+    explain: "オオイタサンショウウオは大分県や周辺地域に分布する日本固有種で、林床で暮らし、春先に水田や池などの水辺に集まって産卵します。"
+  },
+  {
+    question: "くじゅう連山などの草原では、放置すると森林に戻ってしまい草原特有の生き物が減ってしまいます。草原を維持するために伝統的に行われてきた管理作業はどれか？",
+    choices: ["野焼き（のやき）", "植林（しょくりん）", "ダムの建設"],
+    answer: 0,
+    explain: "春先に行われる「野焼き」によって低木やササの繁茂が抑えられ、草原にしか生きられない希少な草花やチョウ・昆虫などの多様性が守られています。"
+  },
+  {
+    question: "九重町にある「タデ原湿原」と「坊ガツル湿原」は、国際的に重要な湿地を保全するどの条約に登録されているか？",
+    choices: ["ラムサール条約", "ワシントン条約", "ウィーン条約"],
+    answer: 0,
+    explain: "中間湿原としては国内最大級の面積を誇り、氷河期からの生き残りを含む多様な湿原植物や昆虫が生息しているため、ラムサール条約湿地に登録されています。"
+  },
+  {
+    question: "中津干潟（なかつのひがた）などの豊かな干潟に集まる水鳥たちが、泥や砂の中からクチバシで探して食べている主な生き物はどれか？",
+    choices: ["ゴカイやカニ・貝などの底生生物", "高山植物のタネ", "深海魚の稚魚"],
+    answer: 0,
+    explain: "干潟の泥や砂の中には、ゴカイ・カニ・二枚貝などの多様な底生生物（ベントス）が暮らしており、渡り鳥の大切な栄養源になっています。"
+  },
+  {
+    question: "大分県北部から福岡県東部にかけての川や水路にすみ、かつては絶滅したと考えられていたが再発見された希少な淡水魚はどれか？",
+    choices: ["ベッコウトンボ", "ゼニタナゴ", "イトウ"],
+    answer: 1,
+    explain: "ゼニタナゴは二枚貝（イシガイ類など）に卵を産みつける性質を持つため、魚だけでなく二枚貝や水路の環境がそろって初めて生きられる生物多様性の指標となる魚です。"
+  },
+  {
+    question: "宇佐市や豊後高田市などを含む国東半島・宇佐地域は、クヌギ林とため池が連動した伝統的な農林水産業システムが評価され、何に認定されているか？",
+    choices: ["世界農業遺産（GIAHS）", "世界自然遺産", "ユネスコ無形文化遺産"],
+    answer: 0,
+    explain: "原木しいたけ栽培に使うクヌギ林が水を蓄え、その水がため池を通じて農業や多様な生き物のすみかを支える循環型の仕組みが世界農業遺産に認定されています。"
+  },
+  {
+    question: "大分県南部（佐伯市周辺など）のリアス海岸や沿岸域では、山から川を通じて運ばれる栄養分が海の豊かな生態系を支えています。海の中で魚の産卵場所や隠れ家になる海藻・海草の群落を何と呼ぶか？",
+    choices: ["藻場（もば）", "サンゴ礁（さんごしょう）", "マングローブ林"],
+    answer: 0,
+    explain: "藻場は「海のゆりかご」とも呼ばれ、稚魚やイカ・エビなど多くの生き物の育ちの場になるとともに、二酸化炭素を吸収する役割も担っています。"
+  },
+  {
+    question: "高崎山などで知られる野生のニホンザルをはじめ、野生動物との距離を保ち生態系を守るために、私たちが守るべき基本ルールはどれか？",
+    choices: ["食べ物を見せたり勝手にエサを与えたりしない", "仲良くなるためにお菓子を分ける", "見かけたら大声で追いかける"],
+    answer: 0,
+    explain: "人が食べ物を与えると、野生動物が人里に降りて農作物被害を起こしたり、本来の採食行動や健康が損なわれたりして、人と自然のバランスが崩れてしまいます。"
+  },
+  {
+    question: "大分県内の山林でも近年問題になっている、シカやイノシシなどの増加によって森林の下草や希少な植物が食べ尽くされてしまう現象を何と呼ぶか？",
+    choices: ["食害（しょくがい）", "塩害（えんがい）", "雪害（せつがい）"],
+    answer: 0,
+    explain: "シカなどの個体数が増えすぎると、林床の草花や若い木が食べられて地表がむき出しになり、土砂流出や昆虫・小動物の減少につながります。"
+  },
+  {
+    question: "大分県が県内の絶滅のおそれがある野生生物の調査結果をまとめ、保全の基礎資料として公表している書籍・データベースを何と呼ぶか？",
+    choices: ["レッドデータブックおおいた", "おおいた観光ガイド", "豊後国風土記"],
+    answer: 0,
+    explain: "『レッドデータブックおおいた』では、県内の哺乳類・鳥類・両生類・昆虫・植物などの生息状況や絶滅危険度が整理されており、自然保護の現場で活用されています。"
+  }
+];
+
+// 以下は自動生成部分（編集不要）
+const labels = ["1", "2", "3", "4"];
+let currentIndex = 0;
+let selectedChoice = null;
+let score = 0;
+let answered = false;
+
+function goHome() {
+  if (HOME_URL) {
+    window.location.href = HOME_URL;
+  } else {
+    restartQuiz();
+  }
+}
+
+function renderQuestion() {
+  answered = false;
+  selectedChoice = null;
+  const q = quizData[currentIndex];
+
+  document.getElementById("progressWrap").style.display = "block";
+  document.getElementById("progressLabel").textContent = `第 ${currentIndex + 1} 問 / 全 ${quizData.length} 問`;
+  document.getElementById("scoreLabel").textContent = `現在の正解数: ${score}`;
+  document.getElementById("progressFill").style.width = `${((currentIndex + 1) / quizData.length) * 100}%`;
+
+  const quizDiv = document.getElementById("quiz");
+  quizDiv.innerHTML = `
+    <span class="question-number">Q${currentIndex + 1}</span>
+    <p class="question-text">${q.question}</p>
+    <div class="choices">
+      ${q.choices.map((c, idx) => `
+        <button type="button" class="choice-btn" id="choice-${idx}" onclick="selectChoice(${idx})">
+          <span class="choice-badge">${labels[idx] || idx + 1}</span>
+          <span>${c}</span>
+        </button>
+      `).join("")}
+    </div>
+    <div id="explainBox" class="explain" style="display:none;"></div>
+  `;
+
+  document.getElementById("answerBtn").style.display = "block";
+  document.getElementById("nextBtn").style.display = "none";
+  document.getElementById("restartBtn").style.display = "none";
+}
+
+function selectChoice(idx) {
+  if (answered) return;
+  selectedChoice = idx;
+  const buttons = document.querySelectorAll(".choice-btn");
+  buttons.forEach((btn, i) => {
+    btn.classList.toggle("selected", i === idx);
+  });
+}
+
+function checkCurrentAnswer() {
+  if (answered) return;
+
+  const explainBox = document.getElementById("explainBox");
+
+  if (selectedChoice === null) {
+    explainBox.className = "explain warn";
+    explainBox.innerHTML = "選択肢を1つタップしてから「答え合わせをする」を押してください。";
+    explainBox.style.display = "block";
+    return;
+  }
+
+  answered = true;
+  const q = quizData[currentIndex];
+  const buttons = document.querySelectorAll(".choice-btn");
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    btn.classList.remove("selected");
+    if (i === q.answer) {
+      btn.classList.add("is-correct");
+    } else if (i === selectedChoice) {
+      btn.classList.add("is-wrong");
+    }
+  });
+
+  explainBox.className = "explain";
+  if (selectedChoice === q.answer) {
+    score++;
+    document.getElementById("scoreLabel").textContent = `現在の正解数: ${score}`;
+    explainBox.innerHTML = `<span class="correct-label">◎ 正解です！</span><br>${q.explain}`;
+  } else {
+    explainBox.innerHTML = `<span class="wrong-label">× 残念、不正解（正解は ${labels[q.answer] || q.answer + 1}）</span><br>${q.explain}`;
+  }
+  explainBox.style.display = "block";
+
+  document.getElementById("answerBtn").style.display = "none";
+  const nextBtn = document.getElementById("nextBtn");
+  nextBtn.textContent = (currentIndex < quizData.length - 1) ? "次の問題へ →" : "結果を見る";
+  nextBtn.style.display = "block";
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex < quizData.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("progressWrap").style.display = "none";
+
+  let comment = "大分の豊かな自然にふれながら、ぜひ身近な生き物も観察してみてください！";
+  if (score === quizData.length) {
+    comment = "全問正解！素晴らしい知識です。まさに「おおいた生物多様性マスター」です！";
+  } else if (score >= 7) {
+    comment = "高得点です！大分の自然や生き物についてとてもよく知っていますね。";
+  } else if (score >= 4) {
+    comment = "ナイスチャレンジです！解説とともにBIO watchを読んで、大分の自然とのつながりをさらに発見してみましょう。";
+  }
+
+  document.getElementById("quiz").innerHTML = `
+    <div class="result-box">
+      <span class="question-number">結果発表</span>
+      <div class="result-score">${quizData.length}問中 ${score}問正解！</div>
+      <p class="result-comment">${comment}</p>
+    </div>
+  `;
+
+  document.getElementById("answerBtn").style.display = "none";
+  document.getElementById("nextBtn").style.display = "none";
+  document.getElementById("restartBtn").style.display = "block";
+}
+
+function restartQuiz() {
+  currentIndex = 0;
+  score = 0;
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+
+</body>
+</html>

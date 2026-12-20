@@ -197,8 +197,14 @@ h2 {
   margin: 0;
   color: var(--muted);
   font-size: 0.9rem;
+  text-align: left;
 }
-
+.traits-head .ex{
+  text-align: right;
+  margin: 0;
+  color: #556258;
+  font-size: 0.9rem;
+}
 .trait-grid {
   display: grid;
   grid-template-columns: 1fr;
