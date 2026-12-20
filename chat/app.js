@@ -4,7 +4,53 @@ const SUPABASE_URL = 'https://sdorkxwgzdynyjnkmpzi.supabase.co'; // 自分のURL
 const SUPABASE_ANON_KEY = 'sb_publishable_Mttjc-U-xVtUP9hYBblLdA_jQpHrUUN'; // 自分のAnon Key
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// 質問一覧表示
+// 読み込んだ質問一覧
+let allQuestions = [];
+
+// 検索条件に一致する質問を一覧表示
+function renderQuestions(searchTerm = '') {
+  const list = document.getElementById('question-list');
+  const normalizedTerm = searchTerm.trim().toLocaleLowerCase();
+
+  // 検索単語でフィルタ済みの質問一覧
+  const filteredQuestions = allQuestions.filter(q => {
+    const title = (q.title ?? '').toLocaleLowerCase();
+    const body = (q.body ?? '').toLocaleLowerCase();
+    return title.includes(normalizedTerm) || body.includes(normalizedTerm);
+  });
+
+  list.innerHTML = ''; // 質問カードを全部消す
+
+  // 検索結果がなければメッセージ出す
+  if (filteredQuestions.length === 0) {
+    const emptyMessage = document.createElement('p');
+    emptyMessage.classList.add('question-empty-state');
+    emptyMessage.textContent = normalizedTerm ? '一致する話題が見つかりませんでした。' : 'まだ話題がありません。';
+    list.appendChild(emptyMessage);
+    return;
+  }
+
+  // 質問カードを作成
+  // 質問読み込んだ後のカード作成部分でも同じような処理してるから、function作ってやってもいいかも。
+  filteredQuestions.forEach(q => {
+    const div = document.createElement('div');
+    div.classList.add('question-card');
+
+    const titleLink = document.createElement('a');
+    titleLink.href = `../question/?id=${encodeURIComponent(q.id)}`;
+    titleLink.classList.add('question-title');
+    titleLink.textContent = q.title ?? '';
+
+    const asker = document.createElement('p');
+    asker.classList.add('asker');
+    asker.textContent = `投稿者: ${q.asker ?? ''}`;
+
+    div.append(titleLink, asker);
+    list.appendChild(div);
+  });
+}
+
+// 質問一覧読み込み
 async function loadQuestions() {
   const list = document.getElementById('question-list');
   list.innerHTML = '';
@@ -12,9 +58,7 @@ async function loadQuestions() {
   // 質問を読み込み中...のカード
   const loadingCard = document.createElement('div');
   loadingCard.classList.add('question-loading-card');
-  loadingCard.innerHTML = `
-      <p>質問を読み込み中...</p>
-    `;
+  loadingCard.textContent = '質問を読み込み中...';
   list.appendChild(loadingCard);
 
   const { data, error } = await supabase
@@ -22,25 +66,14 @@ async function loadQuestions() {
     .select('*')
     .order('created_at', { ascending: false });
       
-  if (error){
+  if (error) {
     console.error(error);
-    loadingCard.innerHTML = `
-      <p>質問の読み込み中にエラーが発生しました。<br/>ページを再読み込みしてください。<br/>エラー: ${error.message}</p>
-    `;
+    loadingCard.textContent = '質問の読み込み中にエラーが発生しました。ページを再読み込みしてください。';
     return;
   }
-  
-  loadingCard.remove(); // 読み込み中カードを削除
-  
-  data.forEach(q => {
-    const div = document.createElement('div');
-    div.classList.add('question-card');
-    div.innerHTML = `
-      <a href="../question/?id=${q.id}" class="question-title">${q.title}</a>
-      <p class="asker">投稿者: ${q.asker}</p>
-    `;
-    list.appendChild(div);
-  });
+
+  allQuestions = data ?? [];
+  renderQuestions(document.getElementById('question-search')?.value ?? '');
 }
 
 // 質問投稿
@@ -122,6 +155,9 @@ async function postAnswer() {
 // ページ判定
 if (document.getElementById('question-list')) {
   loadQuestions();
+  document.getElementById('question-search').addEventListener('input', event => {
+    renderQuestions(event.target.value);
+  });
   document.getElementById('post-question').addEventListener('click', postQuestion);
 }
 if (document.getElementById('question-detail')) {

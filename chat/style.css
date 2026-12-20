@@ -1,3 +1,50 @@
+/* 質問検索 */
+.question-search-label {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: bold;
+  color: #444;
+}
+
+.question-search-input {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1.5px solid #ccc;
+  border-radius: 10px;
+  font: inherit;
+}
+
+.question-search-input:focus {
+  outline: 2px solid #77a5c5;
+  outline-offset: 2px;
+}
+
+.question-empty-state {
+  padding: 16px;
+  color: #666;
+  text-align: center;
+}
+
+.question-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  height: 50%;
+  color: #888;
+  pointer-events: none;
+}
+
+.question-search-input {
+  padding-left: 42px;
+}
+
 /* 質問カード */
 .question-card {
   background-color: #ffffff;
