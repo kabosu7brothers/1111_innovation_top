@@ -7,9 +7,9 @@ export default defineConfig(({ command }) => ({
   build: {
     rollupOptions: {
       input: {
-        main: resolve(import.meta.dirname, 'index.html'),
-        chat: resolve(import.meta.dirname, 'chat.html'),
-        question: resolve(import.meta.dirname, 'question.html'),
+        home: resolve(import.meta.dirname, 'home/index.html'),
+        chat: resolve(import.meta.dirname, 'chat/index.html'),
+        question: resolve(import.meta.dirname, 'question/index.html'),
       },
     },
   },
