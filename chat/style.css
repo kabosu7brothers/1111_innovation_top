@@ -1,0 +1,41 @@
+/* 質問カード */
+.question-card {
+  background-color: #ffffff;
+  border: 1.5px solid #ddd;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: transform 0.1s ease;
+}
+.question-card:hover {
+  transform: scale(1.01);
+}
+
+/* 質問ローディング中に表示するカード */
+.question-loading-card {
+  background-color: #ffffff;
+  border: 1.5px solid #ddd;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: transform 0.1s ease;
+}
+
+/* 質問タイトル */
+.question-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: #0077cc;
+  text-decoration: none;
+}
+.question-title:hover {
+  text-decoration: underline;
+}
+
+/* 質問者表示 */
+.asker {
+  font-size: 28px;
+  color: #555;
+}
