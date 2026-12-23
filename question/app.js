@@ -62,7 +62,15 @@ async function postQuestion() {
 async function loadQuestionDetail() {
   const params = new URLSearchParams(window.location.search);
   const id = params.get('id');
-  if (!id) return;
+  if (!id) return; // idなければ早期リターン
+
+  / 質問を読み込み中...のカード
+  const loadingCard = document.createElement('div');
+  loadingCard.classList.add('question-loading-card');
+  loadingCard.innerHTML = `
+      <p>質問の詳細を読み込み中...</p>
+    `;
+  list.appendChild(loadingCard);
 
   const { data, error } = await supabase
     .from('questions')
