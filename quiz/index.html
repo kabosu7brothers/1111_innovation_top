@@ -252,24 +252,6 @@ header h1 {
   color: #444;
   margin-bottom: 10px;
 }
-.back {
-  margin: 24px 0;
-  text-align: center;
-}
-
-.back a {
-  display: inline-block;
-  padding: 12px 26px;
-  border-radius: 999px;
-  background-color: #dce9a6;
-  color: #263921;
-  font-size: 0.9rem;
-  font-weight: 800;
-  text-decoration: none;
-  transition: transform 0.2s;
-}
-.back a:hover {
-  transform: translateY(-2px);
 }
 footer {
   padding: 26px 6vw;
@@ -344,7 +326,7 @@ footer a {
 
 <script>
 // 戻りたいHOMEのURLがある場合は書き換えてください（空文字 "" の場合は1問目に戻ります）
-const HOME_URL = "";
+const HOME_URL = "../home/";
 
 // 編集
 const quizData = [
@@ -547,11 +529,7 @@ function restartQuiz() {
 
 renderQuestion();
 </script>
-<div class="back">
-  <a href="../chat/">話題一覧へ戻る</a>
-  <a href="../home/">ホーム画面へ戻る</a>
-</div>
-<footer id="footer">
+  <footer id="footer">
   <p>BIO watch | 身近な自然から、生物多様性を見つめる</p>
   <a href="#top">ページの上へ戻る ↑</a>
   <p>© 2026 Kabosu Brothers</p>
