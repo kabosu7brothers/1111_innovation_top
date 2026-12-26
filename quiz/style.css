@@ -37,6 +37,7 @@ body {
   line-height: 1.75;
 }
 .container {
+  width:100%;
   max-width: 640px;
   margin: 0 auto;
   padding: 0 16px 80px;
