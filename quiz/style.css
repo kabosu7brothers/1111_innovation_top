@@ -1,0 +1,264 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #d7f1f0de;
+  color: #222;
+  line-height: 1.6;
+}
+.biowatch-logo {
+  text-align: center;
+  background: #2E7D32;
+  padding: 22px 16px;
+  margin: -20px -16px 24px;
+  width: calc(100% + 32px);
+  border-radius: 0;
+}
+.biowatch-logo h1 {
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.biowatch-logo p {
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 400;
+  color: #ffffff;
+  margin: 8px 0 0;
+  letter-spacing: 0.16em;
+  line-height: 1.75;
+}
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+header h1 {
+  font-size: 1.35rem;
+  margin: 0;
+  color: #1b4332;
+}
+.home-btn {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #1b4332;
+  background: #dce9a6;
+  border: 2px solid #2E7D32;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.home-btn:active {
+  transform: scale(0.98);
+}
+.progress-wrap {
+  margin-bottom: 16px;
+}
+.progress-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #2d6a4f;
+  margin-bottom: 6px;
+}
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: #d8e2dc;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 10%;
+  background: #2E7D32;
+  transition: width 0.3s ease;
+}
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 22px 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+.question-number {
+  display: inline-block;
+  background: #e9f5ee;
+  color: #1b4332;
+  font-weight: bold;
+  font-size: 0.9rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.question-text {
+  font-size: 1.15rem;
+  font-weight: bold;
+  margin: 0 0 18px;
+}
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #222;
+  background: #f8faf9;
+  border: 2px solid #d5e0d9;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.choice-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+.choice-btn.selected {
+  background: #e6f4ea;
+  border-color: #2E7D32;
+  font-weight: bold;
+}
+.choice-btn.is-correct {
+  background: #c5ebf1;
+  border-color: #104766;
+  color: #165c68;
+  font-weight: bold;
+}
+.choice-btn.is-wrong {
+  background: #fde8e8;
+  border-color: #c92a2a;
+  color: #8a1c1c;
+}
+.choice-btn:disabled {
+  cursor: default;
+}
+.choice-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid #b7c7be;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #2E7D32;
+}
+.choice-btn.selected .choice-badge {
+  background: #2d6a4f;
+  border-color: #2d6a4f;
+  color: #fff;
+}
+.explain {
+  margin-top: 18px;
+  background: #f4f7f5;
+  padding: 16px;
+  border-radius: 12px;
+  border-left: 5px solid #2E7D32;
+  font-size: 0.98rem;
+}
+.explain.warn {
+  border-left-color: #d97706;
+  background: #fdfdfd;
+}
+.correct-label {
+  display: inline-block;
+  color: #29afc7;
+  font-weight: bold;
+  font-size: 1.08rem;
+  margin-bottom: 6px;
+}
+.wrong-label {
+  display: inline-block;
+  color: #c92a2a;
+  font-weight: bold;
+  font-size: 1.08rem;
+  margin-bottom: 6px;
+}
+.actions {
+  margin-top: 20px;
+}
+.action-btn {
+  width: 100%;
+  min-height: 54px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #ffffff;
+  background: #2E7D32;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(45, 106, 79, 0.25);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.action-btn:active {
+  transform: scale(0.99);
+}
+.action-btn.next {
+  background: #1d4ed8;
+  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+}
+.action-btn.restart {
+  background: #2E7D32;
+}
+.result-box {
+  text-align: center;
+  padding: 16px 8px;
+}
+.result-score {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #2E7D32;
+  margin: 12px 0;
+}
+.result-comment {
+  font-size: 1.05rem;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+footer {
+  width:100%;
+  position: fixed;
+  bottom: 0;
+  background: #edf0e8;
+  color: #697369;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+}
+
+footer p {
+  margin: 8px 0;
+}
+
+footer a {
+  color: inherit;
+  text-decoration: none;
+}    
