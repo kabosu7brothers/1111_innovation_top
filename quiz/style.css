@@ -13,9 +13,9 @@ body {
 .biowatch-logo {
   text-align: center;
   background: #2E7D32;
-  padding: 22px 16px;
-  margin: -20px -16px 24px;
-  width: calc(100% + 32px);
+  padding: 24px 6vm 18px;
+  margin: 0 0 24px;
+  width: 100%;
   border-radius: 0;
 }
 .biowatch-logo h1 {
