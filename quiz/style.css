@@ -39,6 +39,7 @@ body {
 .container {
   max-width: 640px;
   margin: 0 auto;
+  padding: 0 16px 80px;
 }
 header {
   display: flex;
@@ -262,3 +263,17 @@ footer a {
   color: inherit;
   text-decoration: none;
 }    
+/* スマホ向けの微調整 */
+@media (max-width: 600px) {
+  .card {
+    padding: 18px 14px;
+  }
+  .question-text {
+    font-size: 1.05rem;
+  }
+  .choice-btn {
+    font-size: 1rem;
+    padding: 12px 14px;
+    min-height: 52px;
+  }
+}
