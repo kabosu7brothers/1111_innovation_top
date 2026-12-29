@@ -10,16 +10,11 @@
   --line: #dfe5d9;
   /*フォント*/
   --serif: "Yu Mincho", "Hiragino Mincho ProN", serif;
-  --sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
-}
-* {
-  box-sizing: border-box;
 }
 html {
   scroll-behavior: smooth;
 }
 body {
-  margin: 0;
   color: var(--ink);
   background: var(--paper);
   font-family: var(--sans);
@@ -29,45 +24,6 @@ body {
 a {
   color: inherit;
   text-decoration: none;
-}
-.site-header {
-  background: #2E7D32;
-  color: white;
-  padding: 24px 6vw 18px;
-  text-align: center;
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  line-height: 1.75;
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1.1;
-}
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  color: var(--white);
-  background: var(--green);
-  font-size: 1.2rem;
-  letter-spacing: 0;
-}
-.tagline {
-  margin: 14px 0 0;
-  color: var(--muted);
-  font-size: 0.86rem;
-  letter-spacing: 0.16em;
-}
-
-.tagline_top {
-  margin: 8px 0 0;
-  color: white;
-  font-size: 0.86rem;
-  letter-spacing: 0.16em;
 }
 
 /*.main-nav:メインメニューの見た目*/
@@ -373,24 +329,8 @@ h2 {
   transform: translateY(-2px);
 }
 
-footer {
-  padding: 26px 6vw;
-  background: #edf0e8;
-  color: #697369;
-  text-align: center;
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-}
-
 /*以下詳しいサイズ設定。*/
 @media (max-width: 680px) {
-  .site-header {
-    padding-top: 20px;
-  }
-  .brand-mark {
-    width: 34px;
-    height: 34px;
-  }
   .main-nav {
     padding: 4px 8px;
   }
